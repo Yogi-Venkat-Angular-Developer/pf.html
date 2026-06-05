@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sangireddy Silpa | Portfolio</title>
+    <style>
+        /* Base Reset & Core Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2563eb; /* Modern Blue */
+            --text-dark: #1f2937;
+            --text-light: #4b5563;
+            --bg-light: #f3f4f6;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, #1e3a8a, var(--primary-color));
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+        }
+
+        .contact-info a {
+            color: #93c5fd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        /* Main Layout Grid */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Card Component */
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        /* Objective & Project Styles */
+        .objective-text {
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: var(--primary-color);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .project-list {
+            padding-left: 20px;
+            color: var(--text-light);
+        }
+
+        .project-list li {
+            margin-bottom: 8px;
+        }
+
+        /* Timeline / Education Styles */
+        .timeline-item {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 25px;
+            border-left: 2px solid var(--primary-color);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .edu-degree {
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .edu-inst {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .edu-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        /* Skills Tags Styles */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .skill-tag {
+            background-color: #f3f4f6;
+            color: var(--text-dark);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+            font-weight: 500;
+        }
+
+        .sql-features {
+            padding-left: 18px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .sql-features li {
+            margin-bottom: 5px;
+        }
+
+        /* Personal Info Styles */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info-table td {
+            padding: 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .info-table td.label {
+            font-weight: 600;
+            color: var(--text-light);
+            width: 40%;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #9ca3af;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>SANGIREDDY SILPA</h1>
+            <p>MCA Graduate & Aspiring Software Engineer</p>
+            <div class="contact-info">
+                <span>📍 Kadapa, Andhra Pradesh</span>
+                <span>📞 <a href="tel:+917207026394">+91 7207026394</a></span>
+                <span>✉️ <a href="mailto:silpasangireddy23@gmail.com">silpasangireddy23@gmail.com</a></span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            
+            <div class="left-column">
+                
+                <div class="card">
+                    <h2>Career Objective</h2>
+                    <p class="objective-text">
+                        To learn effectively and work in an organization efficiently with all my capabilities to deliver the performance which would add value to the organization and to my career.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h2>Projects & Experience</h2>
+                    <h3 class="project-title">Augmented Bidirectional Machine Learning Approach for Bug Triaging</h3>
+                    <span class="project-tag">Python & Machine Learning Project</span>
+                    <ul class="project-list">
+                        <li>Developed an Augmented Bidirectional Machine Learning Approach for Bug Triaging to automate bug classification and assignment.</li>
+                        <li>Implemented bidirectional learning techniques to improve prediction accuracy for bug routing.</li>
+                        <li>Utilized data augmentation and historical bug report analysis for efficient bug prioritization.</li>
+                        <li>Enhanced developer assignment by predicting the most suitable resolver for each bug.</li>
+                        <li>Improved software maintenance efficiency by reducing manual triaging effort and resolution time.</li>
+                        <li>Applied machine learning algorithms for intelligent bug prediction and issue management.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h2>Education Background</h2>
+                    
+                    <div class="timeline-item">
+                        <div class="edu-degree">Master of Computer Applications (M.C.A)</div>
+                        <div class="edu-inst">Annamacharya P.G College of Computer Studies</div>
+                        <div class="edu-meta">
+                            <span>Graduation: 2026</span>
+                            <strong>Status: Pursuing</strong>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="edu-degree">Bachelor of Science (B.Sc)</div>
+                        <div class="edu-inst">Sri Vivekananda Degree College for Women, Kadapa</div>
+                        <div class="edu-meta">
+                            <span>Graduation: 2024</span>
+                            <strong>Score: 87%</strong>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="edu-degree">Intermediate</div>
+                        <div class="edu-inst">Sri Sai Ram Junior College, Kadapa</div>
+                        <div class="edu-meta">
+                            <span>Completed: 2021</span>
+                            <strong>Score: 77%</strong>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="edu-degree">SSC (Secondary School Certificate)</div>
+                        <div class="edu-inst">Teja High School, Vempalli</div>
+                        <div class="edu-meta">
+                            <span>Completed: 2019</span>
+                            <strong>Score: 98%</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="right-column">
+                
+                <div class="card">
+                    <h2>Technical Skills</h2>
+                    <div class="skills-container">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">MS-Office</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Database Proficiency</h2>
+                    <p style="font-weight: 600; margin-bottom: 10px; font-size: 0.95rem; color: var(--primary-color);">SQL Competencies:</p>
+                    <ul class="sql-features">
+                        <li>Writing robust SQL Queries</li>
+                        <li>DDL, DQL, DML, and TCL operations</li>
+                        <li>Grouping logic and Built-in Functions</li>
+                        <li>Sub-queries & Co-related Sub-queries</li>
+                        <li>Joins and modern schema structures</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h2>Strengths</h2>
+                    <div class="skills-container">
+                        <span class="skill-tag" style="background-color: #f0fdf4; border-color: #bbf7d0;">Positive Attitude</span>
+                        <span class="skill-tag" style="background-color: #f0fdf4; border-color: #bbf7d0;">Team & Individual Player</span>
+                        <span class="skill-tag" style="background-color: #f0fdf4; border-color: #bbf7d0;">Time Management</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Personal Details</h2>
+                    <table class="info-table">
+                        <tr>
+                            <td class="label">Date of Birth</td>
+                            <td>11 June 2004</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Languages</td>
+                            <td>English, Telugu</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Hobbies</td>
+                            <td>Music, Reading Books</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Nationality</td>
+                            <td>Indian</td>
+                        </tr>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Sangireddy Silpa. All rights reserved.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
